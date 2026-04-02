@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pickle Smash Word Game</title>
+  <style>
+    :root {
+      --bg: #0b1d2a;
+      --panel: rgba(13, 34, 48, 0.92);
+      --line: rgba(255, 255, 255, 0.12);
+      --text: #f7f4eb;
+      --muted: #b7c6cf;
+      --accent: #d8ff55;
+      --accent-dark: #97b600;
+      --miss: #314653;
+      --present: #f2b34c;
+      --match: #5dc17f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, rgba(216, 255, 85, 0.14), transparent 30%),
+        linear-gradient(160deg, #07131d, #102a39 48%, #153f4d);
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .page {
+      width: min(900px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .topbar a {
+      text-decoration: none;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .game-shell {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 60ch;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .status {
+      min-height: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .board {
+      display: grid;
+      gap: 0.55rem;
+      margin: 1.5rem 0;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      display: grid;
+      place-items: center;
+      font-size: clamp(1.2rem, 3vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .tile.filled {
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .tile.miss {
+      background: var(--miss);
+    }
+
+    .tile.present {
+      background: var(--present);
+      color: #1f1300;
+    }
+
+    .tile.match {
+      background: var(--match);
+      color: #082010;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    input[type="text"] {
+      flex: 1 1 220px;
+      min-width: 0;
+      padding: 0.95rem 1rem;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+
+    button {
+      padding: 0.95rem 1.1rem;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #142100;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .legend {
+      display: grid;
+      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .legend-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.8rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .legend-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      flex: 0 0 auto;
+    }
+
+    .footer-note {
+      margin-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      .game-shell {
+        padding: 1.2rem;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div>
+        <a href="scratch.html">Back to Scratch Page</a>
+        <a href="index.html">Professional Home</a>
+      </div>
+    </div>
+
+    <section class="game-shell">
+      <h1>Pickle Smash</h1>
+      <p class="subtitle">Guess the five-letter word in six tries. Every answer is related to movement, sports, or court energy to keep the game feeling playful instead of generic.</p>
+
+      <div id="status" class="status">Take your first shot.</div>
+
+      <div id="board" class="board" aria-label="Word game board"></div>
+
+      <div class="controls">
+        <input id="guessInput" type="text" maxlength="5" placeholder="Type a 5-letter word" aria-label="Enter a five-letter guess">
+        <button id="guessButton" type="button">Submit Guess</button>
+        <button id="resetButton" type="button" class="secondary">New Game</button>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item">
+          <span class="legend-swatch" style="background: var(--match);"></span>
+          <span>Green means the letter is in the correct spot.</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch" style="background: var(--present);"></span>
+          <span>Gold means the letter is in the word, but not there.</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch" style="background: var(--miss);"></span>
+          <span>Blue-gray means the letter is not in the answer.</span>
+        </div>
+      </div>
+
+      <p class="footer-note">Possible answers include rally, serve, court, smash, quick, pivot, drops, reset, and other simple five-letter sports words.</p>
+    </section>
+  </div>
+
+  <script>
+    const answerPool = ["RALLY", "SERVE", "COURT", "SMASH", "QUICK", "PIVOT", "DROPS", "RESET", "PACEY", "SPINS"];
+    const allowedGuesses = new Set([
+      "RALLY", "SERVE", "COURT", "SMASH", "QUICK", "PIVOT", "DROPS", "RESET", "PACEY", "SPINS",
+      "SHOTS", "SPORT", "DRIVE", "SLICE", "SPINS", "REACH", "SWEAT", "METER", "MOVER", "GAMES"
+    ]);
+
+    const board = document.getElementById("board");
+    const statusText = document.getElementById("status");
+    const guessInput = document.getElementById("guessInput");
+    const guessButton = document.getElementById("guessButton");
+    const resetButton = document.getElementById("resetButton");
+
+    let answer = "";
+    let guesses = [];
+    const maxGuesses = 6;
+
+    function createBoard() {
+      board.innerHTML = "";
+      for (let rowIndex = 0; rowIndex < maxGuesses; rowIndex += 1) {
+        const row = document.createElement("div");
+        row.className = "row";
+
+        for (let colIndex = 0; colIndex < 5; colIndex += 1) {
+          const tile = document.createElement("div");
+          tile.className = "tile";
+          tile.setAttribute("data-row", rowIndex);
+          tile.setAttribute("data-col", colIndex);
+          row.appendChild(tile);
+        }
+
+        board.appendChild(row);
+      }
+    }
+
+    function chooseAnswer() {
+      answer = answerPool[Math.floor(Math.random() * answerPool.length)];
+    }
+
+    function renderBoard() {
+      const tiles = board.querySelectorAll(".tile");
+      tiles.forEach((tile) => {
+        tile.textContent = "";
+        tile.className = "tile";
+      });
+
+      guesses.forEach((guess, rowIndex) => {
+        const result = scoreGuess(guess, answer);
+        [...guess].forEach((letter, colIndex) => {
+          const tile = board.querySelector(`[data-row="${rowIndex}"][data-col="${colIndex}"]`);
+          tile.textContent = letter;
+          tile.classList.add("filled", result[colIndex]);
+        });
+      });
+    }
+
+    function scoreGuess(guess, target) {
+      const result = Array(5).fill("miss");
+      const remaining = target.split("");
+
+      for (let i = 0; i < 5; i += 1) {
+        if (guess[i] === target[i]) {
+          result[i] = "match";
+          remaining[i] = null;
+        }
+      }
+
+      for (let i = 0; i < 5; i += 1) {
+        if (result[i] === "match") {
+          continue;
+        }
+
+        const foundIndex = remaining.indexOf(guess[i]);
+        if (foundIndex !== -1) {
+          result[i] = "present";
+          remaining[foundIndex] = null;
+        }
+      }
+
+      return result;
+    }
+
+    function setStatus(message) {
+      statusText.textContent = message;
+    }
+
+    function gameOver() {
+      return guesses.includes(answer) || guesses.length >= maxGuesses;
+    }
+
+    function submitGuess() {
+      const guess = guessInput.value.trim().toUpperCase();
+
+      if (gameOver()) {
+        setStatus("Start a new game to keep playing.");
+        return;
+      }
+
+      if (guess.length !== 5) {
+        setStatus("Each guess needs exactly five letters.");
+        return;
+      }
+
+      if (!allowedGuesses.has(guess) && !answerPool.includes(guess)) {
+        setStatus("Try a simple five-letter sports or action word.");
+        return;
+      }
+
+      guesses.push(guess);
+      renderBoard();
+      guessInput.value = "";
+
+      if (guess === answer) {
+        setStatus(`You won in ${guesses.length} guess${guesses.length === 1 ? "" : "es"}! The word was ${answer}.`);
+        return;
+      }
+
+      if (guesses.length === maxGuesses) {
+        setStatus(`Out of tries. The word was ${answer}.`);
+        return;
+      }
+
+      setStatus(`${maxGuesses - guesses.length} tries left. Keep adjusting your shot.`);
+    }
+
+    function resetGame() {
+      guesses = [];
+      chooseAnswer();
+      createBoard();
+      renderBoard();
+      setStatus("New game loaded. Take your first shot.");
+      guessInput.value = "";
+      guessInput.focus();
+    }
+
+    guessButton.addEventListener("click", submitGuess);
+    resetButton.addEventListener("click", resetGame);
+    guessInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        submitGuess();
+      }
+    });
+
+    resetGame();
+  </script>
+</body>
+</html>

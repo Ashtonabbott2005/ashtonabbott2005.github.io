@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ashton Abbott | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles/site.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark site-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Ashton Abbott</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="resume.html">Resume</a></li>
+          <li class="nav-item"><a class="nav-link" href="scratch.html">Scratch Page</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-accent" href="app.html">Word Game</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <p class="eyebrow">Student Portfolio</p>
+          <h1 class="display-4 fw-bold">Building thoughtful work with a clear eye for design, organization, and communication.</h1>
+          <p class="lead hero-copy">This portfolio brings together a professional landing page, an HTML resume, a fully custom scratch page, and a small AI-assisted web app for the final project.</p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a class="btn btn-accent btn-lg" href="resume.html">View Resume</a>
+            <a class="btn btn-outline-light btn-lg" href="scratch.html">Explore Scratch Page</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-card">
+            <img src="assets/pickleball-court.svg" alt="Illustrated pickleball court" class="img-fluid rounded-4">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="content-card h-100">
+              <p class="eyebrow text-accent">About</p>
+              <h2 class="section-title">A professional front door for the rest of the project.</h2>
+              <p>This site was designed to balance clean presentation with easy navigation. The professional pages focus on clarity and readability, while the scratch page shows custom HTML and CSS work around pickleball, one of the fastest-growing and most social sports in the country.</p>
+              <p>The project also includes a custom word game that keeps everything on a single page with inline styles and JavaScript, as required.</p>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="content-card h-100">
+              <p class="eyebrow text-accent">Project Links</p>
+              <div class="d-grid gap-3">
+                <a class="quick-link" href="resume.html">Open the HTML resume</a>
+                <a class="quick-link" href="scratch.html">Visit the from-scratch pickleball page</a>
+                <a class="quick-link" href="app.html">Play the custom word game app</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="py-5 section-dark">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="eyebrow">Highlights</p>
+          <h2 class="section-title text-white">What this project demonstrates</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="feature-card h-100">
+              <h3>Professional Design</h3>
+              <p>Bootstrap layout, strong contrast, intentional spacing, and responsive navigation for a polished first impression.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card h-100">
+              <h3>Custom HTML & CSS</h3>
+              <p>A scratch page created from a blank file with custom styling, local images, an anchor link, YouTube, and Tableau embeds.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card h-100">
+              <h3>Interactive JavaScript</h3>
+              <p>A single-page word game built with custom logic, feedback states, and a playful pickleball-inspired theme.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="cta-card text-center">
+          <p class="eyebrow text-accent">Next Stop</p>
+          <h2 class="section-title">Start with the scratch page if you want to see the rubric items all in one place.</h2>
+          <a class="btn btn-accent btn-lg mt-3" href="scratch.html">Go to Scratch Page</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>Ashton Abbott Final Web Development Project</span>
+      <a href="mailto:ashtonvabbott@gmail.com">ashtonvabbott@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>

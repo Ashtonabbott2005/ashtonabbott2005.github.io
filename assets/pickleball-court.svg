@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Pickleball court illustration</title>
+  <desc id="desc">A stylized pickleball court with paddles and a ball.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d2c3f"/>
+      <stop offset="100%" stop-color="#1f6071"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" rx="48" fill="url(#bg)"/>
+  <rect x="180" y="120" width="840" height="660" rx="28" fill="#2f7f6f"/>
+  <rect x="240" y="180" width="720" height="540" rx="12" fill="#1b5f54" stroke="#eef5d6" stroke-width="8"/>
+  <line x1="600" y1="180" x2="600" y2="720" stroke="#eef5d6" stroke-width="8"/>
+  <line x1="240" y1="450" x2="960" y2="450" stroke="#eef5d6" stroke-width="8"/>
+  <line x1="240" y1="330" x2="960" y2="330" stroke="#eef5d6" stroke-width="6"/>
+  <line x1="240" y1="570" x2="960" y2="570" stroke="#eef5d6" stroke-width="6"/>
+  <rect x="525" y="155" width="150" height="18" rx="9" fill="#f5f0df"/>
+  <rect x="525" y="727" width="150" height="18" rx="9" fill="#f5f0df"/>
+  <g transform="rotate(-18 210 730)">
+    <rect x="140" y="590" width="140" height="190" rx="32" fill="#df7a31"/>
+    <rect x="190" y="755" width="42" height="110" rx="18" fill="#f2d2ba"/>
+  </g>
+  <g transform="rotate(18 990 190)">
+    <rect x="920" y="50" width="140" height="190" rx="32" fill="#f4b844"/>
+    <rect x="969" y="214" width="42" height="110" rx="18" fill="#f7e7c6"/>
+  </g>
+  <circle cx="890" cy="685" r="54" fill="#dfff55"/>
+  <g fill="#84ab24">
+    <circle cx="864" cy="685" r="7"/>
+    <circle cx="916" cy="685" r="7"/>
+    <circle cx="890" cy="659" r="7"/>
+    <circle cx="890" cy="711" r="7"/>
+    <circle cx="871" cy="666" r="7"/>
+    <circle cx="909" cy="704" r="7"/>
+  </g>
+</svg>

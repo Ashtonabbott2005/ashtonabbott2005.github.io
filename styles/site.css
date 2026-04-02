@@ -1,0 +1,212 @@
+:root {
+  --navy: #102033;
+  --navy-deep: #08121f;
+  --sand: #f4ede1;
+  --cream: #fffaf2;
+  --ink: #1d2733;
+  --accent: #d9702b;
+  --accent-soft: #f6d3bc;
+  --line: rgba(16, 32, 51, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, #f7f2e9 0%, #fffdf8 40%, #f3efe7 100%);
+}
+
+h1, h2, h3 {
+  font-family: "DM Serif Display", serif;
+  letter-spacing: 0.01em;
+}
+
+a {
+  color: var(--accent);
+}
+
+.site-nav {
+  background: rgba(8, 18, 31, 0.95);
+  backdrop-filter: blur(12px);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: white;
+  border: none;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+  background: #bf5f21;
+  color: white;
+}
+
+.hero-section {
+  padding: 5rem 0;
+  background:
+    radial-gradient(circle at top right, rgba(217, 112, 43, 0.24), transparent 28%),
+    linear-gradient(140deg, #0c1725, #16314b 55%, #244c62);
+  color: white;
+}
+
+.hero-copy {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hero-card {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 28px;
+}
+
+.eyebrow {
+  margin-bottom: 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1rem;
+}
+
+.content-card,
+.feature-card,
+.cta-card,
+.resume-shell {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 18px 50px rgba(16, 32, 51, 0.08);
+}
+
+.content-card,
+.feature-card,
+.cta-card {
+  padding: 2rem;
+}
+
+.quick-link {
+  display: block;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  background: #fff7ef;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid rgba(217, 112, 43, 0.15);
+}
+
+.section-dark {
+  background: linear-gradient(180deg, #112235 0%, #091420 100%);
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.feature-card h3 {
+  color: white;
+}
+
+.cta-card {
+  padding: 3rem 2rem;
+}
+
+.site-footer {
+  background: #0b1521;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.site-footer a {
+  color: #ffd2b6;
+}
+
+.resume-body {
+  background: linear-gradient(180deg, #f3ede3 0%, #fffaf2 100%);
+}
+
+.resume-shell {
+  width: min(920px, 100%);
+  padding: 2.5rem;
+}
+
+.resume-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.resume-header h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+}
+
+.resume-tagline {
+  margin-top: 0.4rem;
+  color: #5a6470;
+}
+
+.resume-contact {
+  display: grid;
+  gap: 0.35rem;
+  text-align: right;
+}
+
+.resume-contact a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.resume-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.resume-section {
+  padding: 1.25rem 0;
+}
+
+.resume-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.resume-section ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .resume-header {
+    flex-direction: column;
+  }
+
+  .resume-contact {
+    text-align: left;
+  }
+
+  .resume-grid {
+    grid-template-columns: 1fr;
+  }
+}
